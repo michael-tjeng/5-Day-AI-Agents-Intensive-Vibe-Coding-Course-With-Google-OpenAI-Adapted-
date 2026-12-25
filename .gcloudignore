@@ -1,0 +1,10 @@
+*
+!.python-version
+!Procfile
+!pyproject.toml
+!uv.lock
+!lessons/
+!lessons/day01/
+!lessons/day01/shop_app.py
+!lessons/day01/templates/
+!lessons/day01/templates/shop.html

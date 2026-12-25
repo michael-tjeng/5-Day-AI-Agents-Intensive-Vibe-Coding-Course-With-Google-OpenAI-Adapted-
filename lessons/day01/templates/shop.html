@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noodles | Shop price calculator</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f7f1e8;
+      color: #23211d;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    main {
+      box-sizing: border-box;
+      margin: 12vh auto 2rem;
+      max-width: 34rem;
+      padding: 0 1.5rem;
+    }
+    h1 { margin: 0; font-size: clamp(2.75rem, 9vw, 4rem); letter-spacing: -.06em; }
+    .price { margin-top: 0; color: #544a40; }
+    form { display: grid; gap: .75rem; margin-top: 2rem; }
+    label { font-weight: 650; }
+    input, button { box-sizing: border-box; padding: .75rem; font: inherit; border-radius: .4rem; }
+    input { width: 100%; background: #fff; color: inherit; border: 1px solid #766b60; }
+    button { cursor: pointer; border: 1px solid transparent; background: #204438; color: #fff; }
+    :focus-visible { outline: 3px solid #895000; outline-offset: 3px; }
+    output { display: block; margin-top: 1.5rem; font-size: 1.5rem; font-weight: 650; }
+    .error { margin: 0; color: #a02523; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Noodles</h1>
+    <p class="price">{{ unit_price }} each</p>
+    <form method="post">
+      <label for="quantity">Quantity</label>
+      <input id="quantity" name="quantity" type="number" min="0" step="1"
+             value="{{ quantity | default('') }}" required
+             {% if error %}aria-invalid="true" aria-describedby="quantity-error"{% endif %}>
+      {% if error %}<p class="error" id="quantity-error" role="alert">{{ error }}</p>{% endif %}
+      <button type="submit">Calculate subtotal</button>
+    </form>
+    {% if subtotal %}<output for="quantity">Subtotal: {{ subtotal }}</output>{% endif %}
+  </main>
+</body>
+</html>

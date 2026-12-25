@@ -1,6 +1,6 @@
 # Day 2 · Add a model call without giving it control
 
-This is a supplementary Codex Cloud lesson. The official Day 2 material is still pending review because the Cloud network blocks Kaggle. [Official course guide](https://www.kaggle.com/learn-guide/5-day-agents-vibecoding)
+This is a supplementary Codex Cloud lesson. The uploaded Kaggle emails include Days 1, 3, 4, and 5. The Day 2 assignment is still pending, so this exercise has not been mapped to an official codelab. [Official course guide](https://www.kaggle.com/learn-guide/5-day-agents-vibecoding)
 
 ## Concept
 
