@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="module" src="./shop.js"></script>
+  <title>Noodles | Shop price calculator</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f7f1e8;
+      color: #23211d;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    main {
+      box-sizing: border-box;
+      margin: 12vh auto 2rem;
+      max-width: 34rem;
+      padding: 0 1.5rem;
+    }
+    h1 { margin: 0; font-size: clamp(2.75rem, 9vw, 4rem); letter-spacing: -.06em; }
+    .price { margin-top: 0; color: #544a40; }
+    form { display: grid; gap: .75rem; margin-top: 2rem; }
+    label { font-weight: 650; }
+    input, button { box-sizing: border-box; padding: .75rem; font: inherit; border-radius: .4rem; }
+    input { width: 100%; background: #fff; color: inherit; border: 1px solid #766b60; }
+    button { cursor: pointer; border: 1px solid transparent; background: #204438; color: #fff; }
+    :focus-visible { outline: 3px solid #895000; outline-offset: 3px; }
+    output { display: block; margin-top: 1.5rem; font-size: 1.5rem; font-weight: 650; }
+    .error { margin: 0; color: #a02523; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Noodles</h1>
+    <p class="price">$2.00 each</p>
+    <form id="calculator" novalidate>
+      <label for="quantity">Quantity</label>
+      <input id="quantity" name="quantity" type="text" inputmode="numeric"
+             aria-describedby="quantity-error" required>
+      <p class="error" id="quantity-error" role="alert" hidden></p>
+      <button type="submit">Calculate subtotal</button>
+    </form>
+    <output id="subtotal" for="quantity" aria-live="polite"></output>
+  </main>
+</body>
+</html>
