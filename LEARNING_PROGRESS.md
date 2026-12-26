@@ -3,8 +3,8 @@
 | Day | Status | Evidence |
 | --- | --- | --- |
 | 1 | Web-app lab completed | Five acceptance tests passed. The learner predicted the regression and explained the limits of the tests. The official Day 1 email is reviewed. The routing warm-up is complete. The learner specified the first web-app user flow. The first shop version passes the quantity 10 and 0 acceptance scenarios. The learner confirmed the private preview works. Production startup was tested locally. The learner chose GitHub Pages. The static calculator is live on GitHub Pages. Both subtotals were verified in Chromium. |
-| 2 | Supplementary checkpoint paused | Official Day 2 assignment pending. |
-| 3 | Awaiting learner instruction | |
+| 2 | Adapted exercises completed | Read-only source inspection, live MCP demonstration, and five offline fallback tests. The whitepaper and podcast are pending. |
+| 3 | Adapted practical lab completed | Authored a repository skill and verified the citation guard with offline Agents SDK tests. Both codelabs have been reviewed. |
 | 4 | Awaiting learner instruction | |
 | 5 | Awaiting learner instruction | |
 
@@ -36,17 +36,39 @@
 
 ## Day 2
 
-- [ ] Explain which component owns the routing decision and which writes the explanation.
-- [ ] Specify the model response and fallback behavior.
-- [ ] Implement the Responses API adapter incrementally.
-- [ ] Run offline checks for the model response and failure handling.
-- [ ] Inspect a live response when credentials and network access are available.
+- [x] Review the official Day 2 assignment email and map the CLI and MCP objectives.
+- [x] Review both assigned codelabs and Google's MCP setup reference. The learner supplied the exact MCP codelab link.
+- [ ] Review the Day 2 podcast and whitepaper.
+- [ ] Explain the MCP client and server roles.
+- [x] Check that Codex CLI is installed and supports read-only non-interactive runs.
+- [x] Inspect the Pages calculator with a scoped prompt and verify the cited source. The learner chose the chat exercise and identified lines 9 and 28 for calculation and display.
+- [x] Observe the tutor's live MCP discovery and read-only documentation lookup. The result confirmed the Cloud Run default port and pointed to Google's container contract.
+- [x] Define the fallback after an empty MCP search and the response when neither search finds reliable evidence.
+- [x] Verify both empty-search scenarios with offline tests.
+- [x] Distinguish a rate-limited search from a successful search that returned no results. The learner suggested a delayed retry.
+- [x] Verify that a blank query calls neither tool and a simulated MCP rate limit uses the fallback or reports why the lookup could not be verified.
+
+The earlier structured-explanations checkpoint was supplementary and remains separate.
+
+## Day 3
+
+- [x] Map the official Day 3 assignment email to the Codex Cloud skill and Agents SDK exercise.
+- [x] Review both official Day 3 codelabs and compare the authoring and lifecycle steps with the Codex Cloud exercise.
+- [ ] Review the official Day 3 whitepaper and podcast.
+- [x] Identify the Cloud Run documentation question as a match for the skill.
+- [x] Draft the skill and arrange its references for progressive disclosure. Verified its metadata and local reference.
+- [x] Identify the lookup reference as the place to check what to do when the search is rate-limited.
+- [x] Verify that the Codex CLI discovers the repo skill and lists it as enabled.
+- [x] Apply the skill in chat to a matching Cloud Run question. Verified port 8080 through MCP and the official container contract.
+- [x] Compare skill use in chat on an unrelated CSS question. Codex answered from the local file without invoking the Cloud documentation skill.
+- [x] Explain why a correct fact with an unexpected citation should fail.
+- [x] Run the scoped Agents SDK exercise with simulated model responses. The tests checked a matching citation, an unexpected URL, and a no-evidence response.
 
 ## Tutor notes
 
 - Both official Day 1 codelabs were accessible after public internet access took effect. Reviewed their steps and mapped them to the Cloud workspace, web-app verification, and deployment checkpoints. The whitepaper and podcast are pending.
 
-- Reviewed the seven uploaded Kaggle emails and updated the roadmap. Days 1, 3, 4, and 5 are verified at the assignment-email level. The Day 2 assignment and the full linked materials are still pending.
+- Reviewed eight uploaded Kaggle emails. All five days are verified at the assignment-email level. The roadmap distinguishes the official work from the Codex Cloud adaptations.
 - Learner understanding will be recorded from quiz answers, code review, and test results.
 - Environment verified with Python 3.12 and the locked dependencies. Both offline checks passed, covering Responses request and response parsing and local Agents SDK tool invocation.
 - The learner gave Codex the routing rule using the example cutoff of 0.75. Codex used the configurable minimum from the exercise contract. All five tests passed, including the case with a higher minimum.
